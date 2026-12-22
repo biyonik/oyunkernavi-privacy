@@ -1,0 +1,107 @@
+/* Akıl-Zeka Oyunları sitesi. Renkler uygulamanın token'larıdır
+   (DESIGN_SPEC §6.1): lapis, ground, paper, saffron, pomegranate, ink. */
+@font-face{font-family:Fraunces;src:url(assets/Fraunces72ptSuperSoft-Black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:Andika;src:url(assets/Andika-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url(assets/Andika-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --lapis:#233473;--night:#16204A;--saffron:#F0AE34;--pome:#B8402B;--pomeDeep:#933A24;
+  --turq:#1E9E9A;--walnut:#6E4426;
+  --bg:light-dark(#F3E7CF,#111833);
+  --sheet:light-dark(#FBF4E6,#1B2550);
+  --ink:light-dark(#2A1F1A,#F3E7CF);
+  --soft:light-dark(#6E4426,#C9B48E);
+  --rule:light-dark(#C9A66B,#3A4780);
+  --link:light-dark(#233473,#F0AE34);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:900;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px}
+p{margin:0 0 14px}
+
+/* Dil: iki metin de sayfadadır; seçilmeyen gizlenir. */
+html[data-l=tr] [lang=en]:not(html),html[data-l=en] [lang=tr]:not(html){display:none!important}
+
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* Üst şerit */
+header{position:sticky;top:0;z-index:5;background:var(--lapis);color:#FBF4E6;padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:900 20px/1 Fraunces,Georgia,serif;margin-inline-end:auto}
+header .brand img{width:40px;height:40px;border-radius:10px}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{color:#FBF4E6;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:700}
+header nav a:hover{background:rgba(251,244,230,.12)}
+.lang{display:flex;border:2px solid rgba(251,244,230,.5);border-radius:999px;padding:2px}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:36px;display:grid;place-items:center;border-radius:999px;font-weight:700;font-size:15px}
+.lang button[aria-pressed=true]{background:var(--saffron);color:#2A1F1A}
+
+/* Kahraman: panorama tam genişlikte, başlık kâğıt levhada */
+.hero{position:relative;background:var(--night);color:#FBF4E6}
+.hero picture img{width:100%;height:clamp(300px,52vw,640px);object-fit:cover;object-position:center 40%}
+.hero .plate{position:relative;margin:-90px auto 0;max-width:920px;background:var(--sheet);color:var(--ink);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 6px 0 var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;margin-inline:max(5vw,16px)}
+@media(min-width:1000px){.hero .plate{margin-inline:auto}}
+.hero .plate img{width:clamp(84px,13vw,136px);border-radius:24px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero .plate p{font-size:clamp(17px,2vw,20px);margin:12px 0 18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--pome);color:#FBF4E6;box-shadow:0 3px 0 var(--pomeDeep)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:560px){.hero .plate{grid-template-columns:minmax(0,1fr);margin-top:-48px}}
+
+/* Rakamlar */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(12px,2vw,24px)}
+.facts div{border-top:4px solid var(--saffron);padding-top:12px}
+.facts b{display:block;font:900 clamp(40px,6vw,64px)/1 Fraunces,Georgia,serif;color:var(--pome)}
+:root:is([data-theme=dark]) .facts b{color:var(--saffron)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:var(--saffron)}}
+
+/* Yol: 11 durak */
+.route{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.route li{background:var(--sheet);border-radius:14px;padding:16px 18px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.route .n{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 19px/1 Fraunces,Georgia,serif;color:#FBF4E6;background:var(--c)}
+.route .r{font-size:14px;color:var(--soft);font-weight:700}
+.route p{margin:2px 0 0;font-size:16px}
+
+/* Bölge bandı: lapis zemin, kâğıt metin */
+.deep{background:var(--lapis);color:#FBF4E6}
+.deep a{color:var(--saffron)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);margin-top:24px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{padding-inline-start:34px;position:relative}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--saffron);box-shadow:inset 0 0 0 6px var(--lapis),0 0 0 2px var(--saffron)}
+
+/* Ekran görüntüleri: yatay kaydırma */
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:24px}
+.shots img{flex:none;width:min(64vw,260px);border-radius:18px;scroll-snap-align:start;box-shadow:0 4px 0 var(--rule)}
+
+/* Belge sayfası */
+.doc{max-width:760px;margin:0 auto}
+.doc h2{font-size:clamp(24px,3vw,30px);margin:40px 0 10px}
+.doc .date{color:var(--soft);font-weight:700}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0 8px}
+.summary div{background:var(--sheet);border-radius:14px;padding:14px 16px}
+.summary b{display:block;font:900 24px/1.1 Fraunces,Georgia,serif;color:var(--pome)}
+.summary span{font-size:15px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--sheet);border-radius:12px;overflow:hidden}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700}
+code{font-size:14px;overflow-wrap:anywhere}
+
+footer{background:var(--night);color:#E9DEC6;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--saffron)}
+footer small{margin-inline-start:auto;font-size:14px}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
